@@ -29,8 +29,5 @@
     "dotenv": "^16.4.5",
     "wav": "^1.0.2",
     "wavefile": "^11.0.0"
-  },
-  "devDependencies": {
-    "@electron/rebuild": "^3.6.0"
   }
 }
