@@ -26,7 +26,6 @@
     "@picovoice/cobra-node": "^2.0.1",
     "@picovoice/porcupine-node": "^3.0.3",
     "@picovoice/pvrecorder-node": "^1.2.3",
-    "dotenv": "^16.4.5",
     "wavefile": "^11.0.0"
   }
 }

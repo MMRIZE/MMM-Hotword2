@@ -2,7 +2,8 @@
 const path = require('path')
 const exec = require('child_process').exec
 const fs = require('fs')
-require('dotenv').config({ path: path.resolve(__dirname, '.env') })
+const envPath = path.resolve(__dirname, '.env')
+if (fs.existsSync(envPath)) process.loadEnvFile(envPath)
 const { WaveFile } = require('wavefile')
 const { Porcupine, BuiltinKeyword } = require('@picovoice/porcupine-node')
 const { PvRecorder } = require('@picovoice/pvrecorder-node')
