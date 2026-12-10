@@ -5,7 +5,7 @@
   "main": "MMM-Hotword2.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-    "postinstall": "cp ./env.example .env"
+    "postinstall": "test -f .env || cp ./env.example .env"
   },
   "repository": {
     "type": "git",
