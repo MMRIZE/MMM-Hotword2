@@ -24,6 +24,16 @@ const CUSTOM_HOTWORDS_PATH = './resources'
 const CUSTOM_MODEL_PATH = './resources'
 
 const ACCESS_KEY = process.env.PICOVOICE_ACCESS_KEY
+const ACCESS_KEY_ERROR = 'Picovoice AccessKey is missing or invalid. Set a valid PICOVOICE_ACCESS_KEY in MMM-Hotword2/.env.'
+
+function requireAccessKey () {
+  if (!ACCESS_KEY?.trim() || ACCESS_KEY.includes('...')) throw new Error(ACCESS_KEY_ERROR)
+}
+
+function normalizePicovoiceError (error) {
+  const message = error?.message ?? String(error)
+  return /Failed to parse AccessKey/i.test(message) ? new Error(ACCESS_KEY_ERROR) : error
+}
 
 let log = () => { }
 
@@ -127,6 +137,7 @@ module.exports = NodeHelper.create({
       log('Detector is not live')
       throw new Error('Detector is not live')
     }
+    requireAccessKey()
     let porcupine = null
     try {
       const modelPath = (config.languageModel) ? path.resolve(__dirname, CUSTOM_MODEL_PATH, config.languageModel) : null
@@ -137,9 +148,10 @@ module.exports = NodeHelper.create({
         modelPath,
       ]).filter(r => r))
     } catch (e) {
+      const error = normalizePicovoiceError(e)
       log('Cannot create detector.')
-      log('Error:', e.toString())
-      throw e
+      log('Error:', error.message)
+      throw error
     }
     return porcupine
   },
@@ -149,13 +161,15 @@ module.exports = NodeHelper.create({
       log('Detector is not live')
       throw new Error('Detector is not live')
     }
+    requireAccessKey()
     let cobra = null
     try {
       cobra = new Cobra(ACCESS_KEY)
     } catch (e) {
+      const error = normalizePicovoiceError(e)
       log('Cannot create VAD.')
-      log('Error:', e)
-      throw e
+      log('Error:', error.message)
+      throw error
     }
     return cobra
   },
