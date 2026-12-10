@@ -8,6 +8,7 @@
     "demo": "cd ../../ && MM_CONFIG_FILE=modules/MMM-Hotword2/demo.config.js node --run start:dev",
     "lint": "eslint",
     "lint:fix": "eslint --fix",
+    "release": "commit-and-tag-version --config ./changelog.config.mjs",
     "test": "echo \"Error: no test specified\" && exit 1",
     "postinstall": "test -f .env || cp ./env.example .env"
   },
@@ -34,6 +35,7 @@
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
+    "commit-and-tag-version": "^13.6.0",
     "eslint": "^10.16.0",
     "globals": "^17.15.0"
   }
