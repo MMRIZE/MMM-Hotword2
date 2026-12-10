@@ -1,0 +1,143 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "verbose": {
+      "type": "boolean",
+      "default": false,
+      "description": "Enable verbose detector logging"
+    },
+    "startOnBoot": {
+      "type": "boolean",
+      "default": true,
+      "description": "Activate hotword detection when the module starts"
+    },
+    "device": {
+      "description": "Microphone device index or exact device name",
+      "oneOf": [
+        { "type": "integer", "minimum": -1 },
+        { "type": "string", "minLength": 1 }
+      ],
+      "default": -1
+    },
+    "sensitivity": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "default": 0.5,
+      "description": "Porcupine hotword detection sensitivity"
+    },
+    "continuousRecording": {
+      "type": "boolean",
+      "default": false,
+      "description": "Record audio after a hotword is detected"
+    },
+    "restart": {
+      "type": "boolean",
+      "default": false,
+      "description": "Restart detection after a hotword is handled"
+    },
+    "restartDelay": {
+      "type": "integer",
+      "minimum": 0,
+      "default": 1000,
+      "description": "Delay in milliseconds before restarting detection"
+    },
+    "onDetect": {
+      "description": "JavaScript async callback({helper, result, error, payload})"
+    },
+    "languageModel": {
+      "type": ["string", "null"],
+      "default": null,
+      "description": "Optional custom Porcupine language model file"
+    },
+    "hotwords": {
+      "type": "array",
+      "default": [
+        { "hotword": "COMPUTER" },
+        { "hotword": "JARVIS" }
+      ],
+      "items": {
+        "type": "object",
+        "required": ["hotword"],
+        "properties": {
+          "hotword": {
+            "type": "string",
+            "description": "Built-in keyword name or custom hotword label"
+          },
+          "file": {
+            "type": "string",
+            "default": "PRE_DEFINED",
+            "description": "Custom Porcupine keyword file relative to the resources directory"
+          },
+          "sensitivity": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1,
+            "description": "Sensitivity override for this hotword"
+          },
+          "continuousRecording": {
+            "type": "boolean",
+            "description": "Continuous-recording override for this hotword"
+          },
+          "restart": {
+            "type": "boolean",
+            "description": "Restart override for this hotword"
+          },
+          "restartDelay": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Restart-delay override for this hotword"
+          },
+          "onDetect": {
+            "description": "JavaScript async callback({helper, result, error, payload}) for this hotword"
+          }
+        }
+      },
+      "description": "Hotwords and per-hotword detector options"
+    },
+    "recorderFrameLength": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 512,
+      "description": "Recorder frame length"
+    },
+    "recorderBufferedFramesCount": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 50,
+      "description": "Number of buffered recorder frames"
+    },
+    "tooShortRecording": {
+      "type": "integer",
+      "minimum": 0,
+      "default": 1000,
+      "description": "Minimum recording duration in milliseconds"
+    },
+    "tooLongRecording": {
+      "type": "integer",
+      "minimum": 0,
+      "default": 60000,
+      "description": "Maximum recording duration in milliseconds"
+    },
+    "soundThreshold": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "default": 0.1,
+      "description": "Cobra voice activity threshold"
+    },
+    "silentFrames": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 100,
+      "description": "Accumulated silent-frame limit"
+    },
+    "waitTimeout": {
+      "type": "integer",
+      "minimum": 0,
+      "default": 30000,
+      "description": "Maximum detection wait time in milliseconds"
+    }
+  }
+}
