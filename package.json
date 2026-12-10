@@ -1,6 +1,6 @@
 {
   "name": "mmm-hotword2",
-  "version": "1.0.0",
+  "version": "1.2.0",
   "description": "Hotword detector module for MagicMirror",
   "main": "MMM-Hotword2.js",
   "type": "commonjs",
