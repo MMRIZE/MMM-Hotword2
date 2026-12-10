@@ -4,6 +4,7 @@
   "description": "Hotword detector module for MagicMirror",
   "main": "MMM-Hotword2.js",
   "scripts": {
+    "demo": "cd ../../ && MM_CONFIG_FILE=modules/MMM-Hotword2/demo.config.js node --run start:dev",
     "test": "echo \"Error: no test specified\" && exit 1",
     "postinstall": "test -f .env || cp ./env.example .env"
   },
