@@ -23,9 +23,9 @@
   },
   "homepage": "https://github.com/MMRIZE/MMM-Hotword2#readme",
   "dependencies": {
-    "@picovoice/cobra-node": "^2.0.1",
-    "@picovoice/porcupine-node": "^3.0.3",
-    "@picovoice/pvrecorder-node": "^1.2.3",
+    "@picovoice/cobra-node": "^3.0.3",
+    "@picovoice/porcupine-node": "^4.0.2",
+    "@picovoice/pvrecorder-node": "^1.2.9",
     "wavefile": "^11.0.0"
   }
 }
