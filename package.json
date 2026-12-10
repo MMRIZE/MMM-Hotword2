@@ -3,8 +3,11 @@
   "version": "1.0.0",
   "description": "Hotword detector module for MagicMirror",
   "main": "MMM-Hotword2.js",
+  "type": "commonjs",
   "scripts": {
     "demo": "cd ../../ && MM_CONFIG_FILE=modules/MMM-Hotword2/demo.config.js node --run start:dev",
+    "lint": "eslint",
+    "lint:fix": "eslint --fix",
     "test": "echo \"Error: no test specified\" && exit 1",
     "postinstall": "test -f .env || cp ./env.example .env"
   },
@@ -28,5 +31,10 @@
     "@picovoice/porcupine-node": "^4.0.2",
     "@picovoice/pvrecorder-node": "^1.2.9",
     "wavefile": "^11.0.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.16.0",
+    "globals": "^17.15.0"
   }
 }
