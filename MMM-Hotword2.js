@@ -34,7 +34,7 @@ Module.register("MMM-Hotword2", {
     continuousRecording: false,
     restart: false,
     restartDelay: 1000,
-    onDetect: async ({ helper, result, error, payload }) => { // helper, result, error, payload
+    onDetect: async ({ helper, result, error }) => { // helper, result, error, payload
       if (error) return
       console.log('[HOT2] Detected:', result)
       helper.sendNotification('SHOW_ALERT', { title: 'Hotword Detected', message: `Hotword: ${result?.hotword}` })
@@ -103,7 +103,7 @@ Module.register("MMM-Hotword2", {
     })
   },
 
-  onDeactivated: async function (payload) {
+  onDeactivated: async function () {
     this.onStatus({ status: '' })
     //setTimeout(async () => {
     await this.flushRequestedMap()
@@ -111,7 +111,7 @@ Module.register("MMM-Hotword2", {
     //}, 1000)
   },
 
-  onResult: async function ({ notificationId, result, error, payload }) {
+  onResult: async function ({ notificationId, result, error }) {
     const { sender, payload: original } = this.consumeRequestedMap(notificationId)
 
     if (!original) return
@@ -123,7 +123,7 @@ Module.register("MMM-Hotword2", {
     if (Array.isArray(hotwords) && hotwords.length > 0) {
       let found = hotwords.find(h => h.hotword === result?.hotword)
       let onDetect = (typeof found?.onDetect === 'function') ? found.onDetect : this.config.onDetect
-      const ret = await onDetect({
+      await onDetect({
         helper: this.helper,
         result,
         error,
@@ -198,10 +198,10 @@ Module.register("MMM-Hotword2", {
   },
 
   flushRequestedMap: async function () {
-    for (const [ notificationId, { sender, payload: original } ] of this.requested) {
+    for (const { payload: original } of this.requested.values()) {
       const { callback, ...payload } = original
-      if (typeof payload.callback === 'function') {
-        payload.callback({ error: 'Flushed forcely', result: null, payload })
+      if (typeof callback === 'function') {
+        callback({ error: 'Flushed forcely', result: null, payload })
       }
     }
     this.requested.clear()

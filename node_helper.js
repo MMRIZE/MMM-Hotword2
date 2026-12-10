@@ -7,10 +7,7 @@ if (fs.existsSync(envPath)) process.loadEnvFile(envPath)
 const { WaveFile } = require('wavefile')
 const { Porcupine, BuiltinKeyword } = require('@picovoice/porcupine-node')
 const { PvRecorder } = require('@picovoice/pvrecorder-node')
-const {
-  Cobra,
-  CobraActivationLimitReachedError,
-} = require("@picovoice/cobra-node")
+const { Cobra } = require("@picovoice/cobra-node")
 
 const BUILTIN_KEYWORDS = [
   'ALEXA', 'AMERICANO', 'BLUEBERRY', 'BUMBLEBEE', 'COMPUTER',
@@ -106,7 +103,7 @@ module.exports = NodeHelper.create({
   },
 
   shellExec: function ({shellId, script}) {
-    exec(script, (error, stdout, stderr) => {
+    exec(script, (error, stdout) => {
       const result = (error) ? error.message : stdout
       log("SHELL RESULT:", { shellId, script, result })
       this.sendSocketNotification('SHELL_RESULT', { shellId, result })
@@ -138,7 +135,7 @@ module.exports = NodeHelper.create({
       throw new Error('Detector is not live')
     }
     requireAccessKey()
-    let porcupine = null
+    let porcupine
     try {
       const modelPath = (config.languageModel) ? path.resolve(__dirname, CUSTOM_MODEL_PATH, config.languageModel) : null
       porcupine = new Porcupine(...([
@@ -156,13 +153,13 @@ module.exports = NodeHelper.create({
     return porcupine
   },
 
-  initializeVAD: function (config) {
+  initializeVAD: function () {
     if (!this.live) {
       log('Detector is not live')
       throw new Error('Detector is not live')
     }
     requireAccessKey()
-    let cobra = null
+    let cobra
     try {
       cobra = new Cobra(ACCESS_KEY)
     } catch (e) {
@@ -179,7 +176,7 @@ module.exports = NodeHelper.create({
       log('Detector is not live')
       throw new Error('Detector is not live')
     }
-    let recorder = null
+    let recorder
     const { recorderFrameLength, recorderBufferedFramesCount } = config
     const device = (config.device === -1)
       ? -1
@@ -220,7 +217,7 @@ module.exports = NodeHelper.create({
     }
     this.live = true
     this.deleteAllFiles()
-    config = { ...this.config, ...(payload?.config ?? {}) }
+    const config = { ...this.config, ...(payload?.config ?? {}) }
 
     const hotwordIndex = this.buildHotwords(config.hotwords)
     if (hotwordIndex.length < 1) {
@@ -244,11 +241,8 @@ module.exports = NodeHelper.create({
       this.status({ status: 'error', content: e.toString() })
       this.live = false
       if (typeof porcupine?.release === 'function') porcupine.release()
-      porcupine = null
       if (typeof cobra?.release === 'function') cobra.release()
-      cobra = null
       if (typeof recorder?.release === 'function') recorder.release()
-      recorder = null
       return { error: e.toString() }
     }
 
@@ -335,11 +329,8 @@ module.exports = NodeHelper.create({
       }
       this.live = false
       if (typeof porcupine?.release === 'function') porcupine.release()
-      porcupine = null
       if (typeof cobra?.release === 'function') cobra.release()
-      cobra = null
       if (typeof recorder?.release === 'function') recorder.release()
-      recorder = null
       log('Detector process finished.')
 
       return {
@@ -355,11 +346,8 @@ module.exports = NodeHelper.create({
       log(e)
       this.live = false
       if (typeof porcupine?.release === 'function') porcupine.release()
-      porcupine = null
       if (typeof cobra?.release === 'function') cobra.release()
-      cobra = null
       if (typeof recorder?.release === 'function') recorder.release()
-      recorder = null
       return { error: e.toString() }
     }
   },
