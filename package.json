@@ -27,7 +27,6 @@
     "@picovoice/porcupine-node": "^3.0.3",
     "@picovoice/pvrecorder-node": "^1.2.3",
     "dotenv": "^16.4.5",
-    "wav": "^1.0.2",
     "wavefile": "^11.0.0"
   }
 }
